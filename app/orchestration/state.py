@@ -11,6 +11,12 @@ class PersonaMemory(BaseModel):
     persona_summary: str = ""
     commitments: List[str] = Field(default_factory=list)
 
+class PendingDraft(BaseModel):
+    draft_id: str
+    draft_content: str
+    sources_used: List[str] = Field(default_factory=list)
+    original_user_message: str
+
 class SimulationState(BaseModel):
     session_id: str
     current_module: str = "module_1_introduction"
@@ -20,6 +26,7 @@ class SimulationState(BaseModel):
     deliverables: List[str] = Field(default_factory=list)
     global_summary: str = ""
     persona_states: Dict[str, PersonaMemory] = Field(default_factory=dict)
+    pending_draft: Optional[PendingDraft] = None
     
     # Supervisor state
     loop_counter: int = 0
@@ -29,3 +36,6 @@ class RespondResult(BaseModel):
     assistant_message: str
     state_update: SimulationState
     safety_flags: List[str] = Field(default_factory=list)
+    is_draft: bool = False
+    draft_id: Optional[str] = None
+    sources_used: Optional[List[str]] = None

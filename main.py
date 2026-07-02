@@ -1,7 +1,7 @@
 import uvicorn
 import gradio as gr
 from fastapi import FastAPI
-from app.api.schemas import ChatRequest, ChatResponse
+from app.api.schemas import ChatRequest, ChatResponse, ConfirmRequest, ConfirmResponse
 from app.orchestration.npc_agent import NPCAgent
 from ui.gradio_app import demo
 
@@ -22,8 +22,36 @@ def chat_endpoint(request: ChatRequest):
     affinity = result.state_update.persona_states[request.persona_id].affinity
     return ChatResponse(
         assistant_message=result.assistant_message,
-        affinity=affinity
+        affinity=affinity,
+        is_draft=result.is_draft,
+        draft_id=result.draft_id,
+        sources_used=result.sources_used
     )
+
+@app.post("/confirm", response_model=ConfirmResponse)
+def confirm_endpoint(request: ConfirmRequest):
+    try:
+        result = npc_agent.confirm(
+            persona_id=request.persona_id,
+            session_id=request.session_id,
+            draft_id=request.draft_id,
+            action=request.action,
+            feedback=request.feedback
+        )
+        affinity = result.state_update.persona_states[request.persona_id].affinity
+        return ConfirmResponse(
+            assistant_message=result.assistant_message,
+            affinity=affinity,
+            status="success",
+            is_draft=result.is_draft,
+            draft_id=result.draft_id,
+            sources_used=result.sources_used
+        )
+    except Exception as e:
+        return ConfirmResponse(
+            assistant_message=str(e),
+            status="error"
+        )
 
 @app.get("/session/{session_id}")
 def get_session_endpoint(session_id: str):
