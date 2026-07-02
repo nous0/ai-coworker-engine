@@ -1,0 +1,7 @@
+id: ceo
+role: CEO
+name: Gucci CEO
+description: The Chief Executive Officer at Gucci.
+goals: []
+hidden_constraints: []
+refusal_rules: []

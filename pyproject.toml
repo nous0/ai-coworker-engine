@@ -1,0 +1,20 @@
+[project]
+name = "ai-coworker-engine"
+version = "0.1.0"
+description = "An engine to simulate like NPC for interaction"
+readme = "README.md"
+requires-python = ">=3.14"
+dependencies = [
+    "gradio",
+    "fastapi",
+    "uvicorn",
+    "langgraph",
+    "langchain-openai",
+    "openai",
+    "faiss-cpu",
+    "pydantic",
+    "pydantic-settings",
+    "pyyaml",
+    "pytest",
+    "ruff"
+]
