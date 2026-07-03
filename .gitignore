@@ -14,3 +14,7 @@ wheels/
 .env
 
 claude.md
+
+# memory
+database/
+model/

@@ -1,5 +1,6 @@
 from pydantic import BaseModel, Field
 from typing import List, Dict, Any, Optional
+from app.models.study_plan import StudyPlan
 
 class Message(BaseModel):
     role: str # user, assistant, system, tool
@@ -27,6 +28,7 @@ class SimulationState(BaseModel):
     global_summary: str = ""
     persona_states: Dict[str, PersonaMemory] = Field(default_factory=dict)
     pending_draft: Optional[PendingDraft] = None
+    current_study_plan: Optional[StudyPlan] = None
     
     # Supervisor state
     loop_counter: int = 0

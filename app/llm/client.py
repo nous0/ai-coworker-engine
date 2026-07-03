@@ -21,7 +21,9 @@ def generate_response(
     messages: List[Dict[str, Any]], 
     model: str = settings.llm_model, 
     tools: Optional[List[Dict[str, Any]]] = None,
-    mock_fallback: bool = True
+    mock_fallback: bool = True,
+    temperature: float = 0.2,
+    **extra_kwargs
 ) -> LLMResponse:
     start_time = time.time()
     
@@ -45,6 +47,8 @@ def generate_response(
     kwargs = {
         "model": model,
         "messages": messages,
+        "temperature": temperature,
+        **extra_kwargs
     }
     if tools:
         kwargs["tools"] = tools

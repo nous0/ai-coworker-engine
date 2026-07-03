@@ -27,3 +27,7 @@ class ConfirmResponse(BaseModel):
     is_draft: bool = False
     draft_id: Optional[str] = None
     sources_used: Optional[List[str]] = None
+
+class MarkTodoRequest(BaseModel):
+    session_id: str
+    todo_id: str

@@ -2,6 +2,8 @@ import sqlite3
 import json
 import os
 from app.orchestration.state import SimulationState
+from app.models.gucci_plan import GUCCI_DEFAULT_PLAN
+from app.models.study_plan import StudyPlan
 
 class MemoryStore:
     def __init__(self, db_path: str = "database/memory.sqlite3"):
@@ -29,9 +31,11 @@ class MemoryStore:
                 try:
                     return SimulationState.model_validate_json(row[0])
                 except Exception:
-                    # Fallback if old schema
-                    return SimulationState(session_id=session_id)
-            return SimulationState(session_id=session_id)
+                    pass
+            
+            state = SimulationState(session_id=session_id)
+            state.current_study_plan = StudyPlan(**GUCCI_DEFAULT_PLAN)
+            return state
             
     def save_session(self, state: SimulationState):
         with sqlite3.connect(self.db_path) as conn:

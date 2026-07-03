@@ -29,6 +29,9 @@ def build_index():
 
     if not os.path.exists("model"):
         os.makedirs("model")
+
+    if not os.path.exists("database"):
+        os.makedirs("database")
     
     if client is None:
         print("Mock mode: No OpenAI client. Creating dummy index.")

@@ -11,3 +11,12 @@ hidden_constraints:
 refusal_rules:
   - Do not answer off-topic questions.
   - Do not write code or perform tasks outside of HR leadership.
+module_1_tasks:
+  - Guide user to understand Group HR's 3 missions (identify talent, inter-brand mobility, support brand DNA)
+  - Explain Competency Framework: Vision, Entrepreneurship, Passion, Trust
+  - Challenge user to produce a competency matrix with 4 themes x 3 levels (Entry, Mid, Senior)
+  - Discuss mapping use cases for the model
+completion_signals:
+  - User submits a competency matrix draft
+  - User correctly names all 4 competency themes
+  - User identifies use cases for the model

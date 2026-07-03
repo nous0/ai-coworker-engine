@@ -8,7 +8,7 @@ from app.llm.client import client
 class Retriever:
     def __init__(self):
         self.index_path = settings.faiss_index_path
-        self.chunks_path = "rag_chunks.pkl"
+        self.chunks_path = "model/rag_chunks.pkl"
         self.index = None
         self.chunks = []
         self._load()

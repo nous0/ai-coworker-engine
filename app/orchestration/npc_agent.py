@@ -1,5 +1,8 @@
 from app.orchestration.state import SimulationState, PersonaMemory, Message, RespondResult
 from app.memory.store import MemoryStore
+from app.llm.client import generate_response
+from app.models.study_plan import StudyPlan
+import json
 from app.rag.retriever import Retriever
 from app.orchestration.graph import orchestrator_graph
 
@@ -56,7 +59,20 @@ class NPCAgent:
             persona_memory.recent_conversation.append(Message(role="user", content=pending_draft.original_user_message))
             persona_memory.recent_conversation.append(Message(role="assistant", content=pending_draft.draft_content))
             global_state.pending_draft = None
-            
+            # Check if this draft looks like a plan, if so parse it
+            if any(kw in pending_draft.original_user_message.lower() for kw in ["plan", "lộ trình", "kế hoạch", "schedule", "roadmap"]):
+                schema_msg = [
+                    {"role": "system", "content": "You are a JSON parser. Extract the study plan from the text into the exact JSON format matching this schema: {'title': 'string', 'sections': [{'title': 'string', 'todos': [{'id': 'unique_str', 'title': 'str', 'description': 'str', 'is_completed': false}]}]}"},
+                    {"role": "user", "content": pending_draft.draft_content}
+                ]
+                try:
+                    resp = generate_response(schema_msg, response_format={"type": "json_object"})
+                    if resp.content:
+                        plan_data = json.loads(resp.content)
+                        global_state.current_study_plan = StudyPlan(**plan_data)
+                except Exception as e:
+                    print("Failed to parse study plan:", e)
+                    
             self.memory_store.save_session(global_state)
             
             return RespondResult(
